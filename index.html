@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Untukmu, Yang Teristimewa | Kenangan Cinta</title>
+    <!-- Google Fonts untuk kesan romantis & elegan -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (gratis) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fff5f8 0%, #ffe6f0 100%);
+            font-family: 'Quicksand', sans-serif;
+            color: #4a2c2c;
+            scroll-behavior: smooth;
+        }
+
+        /* Container umum */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Hero / Bagian Awal */
+        .hero {
+            text-align: center;
+            padding: 2rem 1rem 1rem;
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #c44569;
+            text-shadow: 2px 2px 12px rgba(196, 69, 105, 0.2);
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #a15e6e;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* Tombol LOVE (gambar pesan love) */
+        .love-card {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0 1.5rem;
+        }
+
+        .love-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease, filter 0.3s;
+            filter: drop-shadow(0 10px 15px rgba(196, 69, 105, 0.3));
+        }
+
+        .love-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .love-btn:active {
+            transform: scale(0.98);
+        }
+
+        .love-img {
+            width: 180px;
+            max-width: 70%;
+            height: auto;
+            transition: all 0.2s;
+        }
+
+        /* Area surat cinta (muncul setelah klik) */
+        .letter-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fffef7;
+            border-radius: 48px 24px 48px 24px;
+            box-shadow: 0 25px 40px rgba(100, 40, 60, 0.15);
+            padding: 2rem 2rem;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid #ffd9e6;
+        }
+
+        .letter-hidden {
+            opacity: 0;
+            transform: translateY(40px);
+            pointer-events: none;
+            visibility: hidden;
+            margin-top: 0;
+            margin-bottom: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        .letter-visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            visibility: visible;
+            max-height: 3000px;
+            margin: 40px auto;
+            padding: 2rem 2rem;
+        }
+
+        .letter-content {
+            text-align: center;
+        }
+
+        .letter-content h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.6rem;
+            color: #c96f8e;
+            margin-bottom: 1.2rem;
+            border-bottom: 2px dashed #ffb7c5;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .letter-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            text-align: justify;
+            color: #362a2a;
+            background: #fffafc;
+            padding: 2rem 1.8rem;
+            border-radius: 32px;
+            box-shadow: inset 0 0 0 1px rgba(255, 200, 210, 0.6), 0 8px 20px rgba(0,0,0,0.02);
+        }
+
+        .letter-text p {
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .letter-text i {
+            color: #e08aa6;
+            margin-right: 6px;
+        }
+
+        .signature {
+            margin-top: 20px;
+            text-align: right;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: #c96f8e;
+        }
+
+        /* Galeri foto kenangan */
+        .gallery-section {
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .gallery-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #c44569;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .gallery-title:after {
+            content: '❤️';
+            font-size: 1.8rem;
+            margin-left: 12px;
+            opacity: 0.7;
+        }
+
+        .gallery-sub {
+            color: #b06f82;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .photo-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            transform: scale(1);
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 30px rgba(196, 69, 105, 0.2);
+        }
+
+        .photo-card img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+            transition: 0.2s;
+        }
+
+        /* Lightbox sederhana */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.25s;
+        }
+
+        .lightbox.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.5);
+            border: 4px solid white;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            font-size: 2.5rem;
+            color: white;
+            cursor: pointer;
+            background: rgba(0,0,0,0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .close-lightbox:hover {
+            background: #c44569;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0 1.5rem;
+            margin-top: 2rem;
+            color: #b68292;
+            font-size: 0.9rem;
+            border-top: 1px solid #ffd0db;
+        }
+
+        /* Animasi hati kecil */
+        @keyframes floatHearts {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1;}
+            100% { transform: translateY(-80px) rotate(20deg); opacity: 0;}
+        }
+
+        .floating-heart {
+            position: fixed;
+            font-size: 1.2rem;
+            pointer-events: none;
+            z-index: 999;
+            animation: floatHearts 1.2s ease-out forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 680px) {
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 1rem;
+            }
+            .letter-text {
+                padding: 1.5rem;
+                font-size: 0.9rem;
+            }
+            .letter-content h2 {
+                font-size: 2rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero">
+        <h1>Untukmu, Pemilik Hatiku</h1>
+        <p>✨ Setiap detik bersamamu adalah keajaiban ✨</p>
+    </div>
+
+    <!-- Tombol LOVE gambar yang bisa di klik -->
+    <div class="love-card">
+        <button class="love-btn" id="loveButton" aria-label="Klik untuk pesan cinta">
+            <img class="love-img" src="https://i.ibb.co.com/dsttKd4r/260a8c4bdc5dabd8fa7d8d87253322d0-0.jpg" alt="Pesan Love - klik untuk membuka surat cinta">
+        </button>
+    </div>
+
+    <!-- Bagian surat cinta (muncul setelah klik) -->
+    <div id="letterWrapper" class="letter-container letter-hidden">
+        <div class="letter-content">
+            <h2>💌 For Special People 💌</h2>
+            <div class="letter-text">
+                <p><i class="fas fa-heart" style="color:#e6739f;"></i> "sejak bertemu denganmu, aku baru tahu bagaimana rasanya dirayakan oleh seseorang. tidak lebih ataupun kurang, caramu mencintaiku selalu berhasil membuatku merasa begitu sangat disayang. mungkin kalimat terimakasih saja belum cukup untuk menjelaskan betapa beruntungnya aku memilikimu dalam hidupku, aku bukan hanya diterima apa adanya, tapi juga diperlakukan sebaik baiknya, aku tau kalo tulisan ini tidak akan pernah sanggup menjelaskan betapa aku mencintaimu. bahkan ketika aku hidup sekali lagi, aku akan tetap memilihmu sebagai seseorang yg aku cintai.</p>
+                <p><i class="fas fa-star"></i> kamu terlalu istimewa untuk sekedar disebut manusia biasa, lalu bagaimana mungkin aku bisa tidak jatuh cinta? kamu punya daya tarik yang memikat, kamu adalah definisi dari kecukupan yang aku maksudkan, kamu bukan hanya sekedar seseorang yang aku inginkan, tapi juga menjadi seseorang yang aku butuhkan, terimakasih sudah menyiapkan sepasang telingamu untuk mendengarkan seluruh keluh kesahku, terimakasih sudah menjadi tujuan ketika aku hampir lupa jalan pulang, terimakasih sudah menjadi bintang di langitku yang penuh kegelapan, sejak bertemu dengan mu, aku jadi banyak belajar bagaimana caranya berdamai dengan kegagalan dimasalalu. aku jadi percaya bahwa sesuatu yang hilang akan digantikan dengan sesuatu yang jauh lebih baik lagi.</p>
+                <p><i class="fas fa-feather-alt"></i> soo, terimakasih sudah hadir di hidupku sampai detik ini, <strong>aku sangat mencintaimu</strong> 💖</p>
+                <div class="signature">— Selamanya, untukmu</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Galeri foto kenangan -->
+    <div class="gallery-section">
+        <div class="gallery-title">Kenangan Kita</div>
+        <div class="gallery-sub">setiap senyum, tawa, dan cerita yang terukir indah</div>
+        <div class="photo-grid" id="photoGallery"></div>
+    </div>
+</div>
+
+<footer>
+    <p>🌹 Untuk seseorang yang sangat berarti — terima kasih sudah menjadi bagian dari hidupku 🌹</p>
+    <p style="margin-top: 8px;">&copy; 2025 · Untukmu yang selalu kurindukan</p>
+</footer>
+
+<!-- Lightbox preview foto -->
+<div id="lightbox" class="lightbox">
+    <span class="close-lightbox">&times;</span>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Preview Foto Kenangan">
+</div>
+
+<script>
+    // ======================== DAFTAR FOTO DARI PERMINTAAN ========================
+    // Mengambil seluruh list gambar dari semua link yang diberikan, namun kita ekstrak URL gambar asli dari setiap tag
+    // Karena user memberikan kumpulan link HTML seperti <a href="..."><img src="..."></a>
+    // Tapi untuk kemudahan kita gunakan src gambar yang ada di setiap baris ( i.ibb.co.com )
+    // Daftar src dari semua foto yang diberikan (saya rangkum manual berdasarkan deskripsi)
+    const photoSources = [
+        "https://i.ibb.co.com/dsttKd4r/260a8c4bdc5dabd8fa7d8d87253322d0-0.jpg",
+        "https://i.ibb.co.com/j937p9g9/IMG-20260506-WA0033.jpg",
+        "https://i.ibb.co.com/0RDX8QWr/IMG-20260506-WA0032.jpg",
+        "https://i.ibb.co.com/xKtZSYNY/9e2fead3c379f6ed3da19bad0a784fee-0.jpg",
+        "https://i.ibb.co.com/0R2SgjBR/IMG-20260504-WA0038.jpg",
+        "https://i.ibb.co.com/nqXVJ0HT/IMG-20260430-WA0025.jpg",
+        "https://i.ibb.co.com/39hk7b3c/Screenshot-2026-04-30-15-40-59-68-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/mr0QF8MJ/Screenshot-2026-04-30-15-42-21-72-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/RkF1QjXG/Screenshot-2026-04-30-15-40-05-16-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/XrDjFXJ1/Screenshot-2026-04-30-15-40-37-38-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/21SHn2F1/Screenshot-2026-04-30-15-37-56-97-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/h1RvjvTB/Screenshot-2026-04-30-15-39-27-46-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/CKxn7wHd/Screenshot-2026-04-28-15-26-44-06-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/Kc4rL5CY/IMG-20260429-WA0053.jpg",
+        "https://i.ibb.co.com/5g3gPWF2/Screenshot-2026-04-28-15-24-45-97-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/M5NSd5cz/Screenshot-2026-04-28-15-25-02-38-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/5grcdDgb/Screenshot-2026-04-28-15-22-05-95-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/0RrrFhjV/Screenshot-2026-04-28-15-23-09-81-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/qLyKRsCD/Screenshot-2026-04-28-15-19-53-83-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/9kbQ2Q7s/Screenshot-2026-04-28-15-20-20-67-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/VWv32x9K/Screenshot-2026-04-28-15-15-07-38-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/YFhSgv8z/Screenshot-2026-04-28-15-18-38-00-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/6cKtLSVC/IMG20260427233819.jpg",
+        "https://i.ibb.co.com/qF4V8Fwp/IMG-20260427-WA0005.jpg",
+        "https://i.ibb.co.com/8LL4Tg38/IMG-20260427-WA0003.jpg",
+        "https://i.ibb.co.com/35wx39qn/IMG-20260427-WA0004.jpg",
+        "https://i.ibb.co.com/6kjV7t3/IMG-20260427-WA0000.jpg",
+        "https://i.ibb.co.com/ty7bWtt/IMG-20260427-WA0001.jpg",
+        "https://i.ibb.co.com/G4Ht76y8/IMG-20260425-WA0036.jpg",
+        "https://i.ibb.co.com/RrDqxT1/IMG-20260427-WA0002.jpg",
+        "https://i.ibb.co.com/Gf3qssDH/IMG-20260424-WA0018.jpg",
+        "https://i.ibb.co.com/nNCYcgSf/IMG-20260424-WA0019.jpg",
+        "https://i.ibb.co.com/JwqMfpZz/IMG-20260423-WA0016.jpg",
+        "https://i.ibb.co.com/zHPVh8vL/IMG-20260424-WA0017.jpg",
+        "https://i.ibb.co.com/Mx3TjqyZ/IMG-20260423-121919.jpg",
+        "https://i.ibb.co.com/Q37JbVhP/IMG20260423005029.jpg",
+        "https://i.ibb.co.com/QvNRVZNW/IMG20260423005035.jpg",
+        "https://i.ibb.co.com/0pKRTz4p/IMG20260423004925.jpg",
+        "https://i.ibb.co.com/Ldg6byt5/IMG20260423004932.jpg",
+        "https://i.ibb.co.com/mr0cGG8y/IMG20260423004643.jpg",
+        "https://i.ibb.co.com/xKqbxcPY/IMG20260423004711.jpg",
+        "https://i.ibb.co.com/kgPMYHqZ/IMG-20260422-WA0033.jpg",
+        "https://i.ibb.co.com/v468kZ0w/IMG-20260422-WA0034.jpg",
+        "https://i.ibb.co.com/PG3Vrj58/IMG-20260422-WA0030.jpg",
+        "https://i.ibb.co.com/6RxcC1rj/IMG-20260422-WA0032.jpg",
+        "https://i.ibb.co.com/ycgQGBDn/IMG-20260422-WA0011.jpg",
+        "https://i.ibb.co.com/1Dc0F2t/IMG-20260421-WA0018.jpg",
+        "https://i.ibb.co.com/x9SDYBT/IMG-20260421-WA0030.jpg",
+        "https://i.ibb.co.com/F4KX6LY4/IMG-20260410-WA0083.jpg",
+        "https://i.ibb.co.com/V0TSG4kH/IMG-20260414-WA0028.jpg",
+        "https://i.ibb.co.com/x8M4QW4p/IMG-20260414-WA0025.jpg",
+        "https://i.ibb.co.com/JWgGx38f/IMG-20260414-WA0026.jpg",
+        "https://i.ibb.co.com/5xYz5pSj/IMG-20260414-WA0020.jpg",
+        "https://i.ibb.co.com/pvjP1b6b/IMG-20260414-WA0014.jpg",
+        "https://i.ibb.co.com/6cLrQRBc/IMG-20260414-WA0019.jpg",
+        "https://i.ibb.co.com/DHk4zsrT/IMG-20260414-WA0016.jpg",
+        "https://i.ibb.co.com/35pbyLFp/IMG-20260414-WA0032.jpg",
+        "https://i.ibb.co.com/S4JNmKmj/IMG-20260414-WA0022.jpg",
+        "https://i.ibb.co.com/0yVH3ZRj/IMG-20260414-WA0013.jpg",
+        "https://i.ibb.co.com/ycK4vGTV/IMG-20260414-WA0021.jpg",
+        "https://i.ibb.co.com/KpQ5vxVp/IMG-20260414-WA0017.jpg",
+        "https://i.ibb.co.com/Q37qQXv0/IMG-20260414-WA0027.jpg",
+        "https://i.ibb.co.com/mrw1BzDd/IMG-20260414-WA0030.jpg",
+        "https://i.ibb.co.com/SDTKMYck/IMG-20260414-WA0015.jpg",
+        "https://i.ibb.co.com/cKTw1cxz/IMG-20260414-WA0018.jpg",
+        "https://i.ibb.co.com/BHWhp9bG/IMG-20260416-WA0001.jpg",
+        "https://i.ibb.co.com/4n6kBQxm/IMG-20260416-WA0000.jpg"
+    ];
+
+    // Membangun galeri foto
+    const galleryContainer = document.getElementById('photoGallery');
+    if (galleryContainer) {
+        photoSources.forEach(src => {
+            const card = document.createElement('div');
+            card.className = 'photo-card';
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = "Kenangan indah bersama";
+            img.loading = "lazy";
+            // klik foto untuk lightbox
+            card.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openLightbox(src);
+            });
+            card.appendChild(img);
+            galleryContainer.appendChild(card);
+        });
+    }
+
+    // Lightbox logic
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeLightboxBtn = document.querySelector('.close-lightbox');
+
+    function openLightbox(src) {
+        lightboxImg.src = src;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+    });
+
+    // =============== FITUR KLIK GAMBAR LOVE: muncul surat cinta + efek hati ===============
+    const loveBtn = document.getElementById('loveButton');
+    const letterWrapper = document.getElementById('letterWrapper');
+
+    function createFloatingHeart() {
+        const heart = document.createElement('div');
+        heart.innerHTML = '❤️';
+        heart.classList.add('floating-heart');
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.bottom = '10px';
+        heart.style.fontSize = Math.random() * 20 + 14 + 'px';
+        heart.style.opacity = Math.random() * 0.6 + 0.5;
+        document.body.appendChild(heart);
+        setTimeout(() => {
+            heart.remove();
+        }, 1300);
+    }
+
+    let alreadyClicked = false; // untuk menjaga agar efek hanya muncul pertama kali? tapi biar tiap klik tetap muncul surat dan hati, tapi surat tidak double hide-show
+    // Saat klik love button:
+    loveBtn.addEventListener('click', function() {
+        // Jika surat belum terlihat: tampilkan dengan animasi
+        if (letterWrapper.classList.contains('letter-hidden')) {
+            letterWrapper.classList.remove('letter-hidden');
+            letterWrapper.classList.add('letter-visible');
+            // efek hati berjatuhan saat pertama kali surat terbuka meriah
+            for (let i = 0; i < 24; i++) {
+                setTimeout(() => createFloatin
